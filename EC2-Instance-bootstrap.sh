@@ -8,8 +8,11 @@ chown -R apache:apache /var/www/html
 systemctl enable httpd
 systemctl start httpd
 
-cd /var/www/html
+git clone https://github.com/adoumadje/cloud-badge-bronze.git /home/ec2-user
 
-rm -rf ./*
+rm -rf /var/www/html/*
 
+cp home/ec2-user/website/* /var/www/html/
+
+chown -R apache:apache /var/www/html
 
