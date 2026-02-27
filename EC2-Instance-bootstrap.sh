@@ -1,18 +1,24 @@
 #!/bin/bash
 
-yum update -y
-yum install -y httpdgit .yum install -y httpd git
+# Update system
+dnf update -y
 
-chown -R apache:apache /var/www/html
+# Install nginx and git
+dnf install nginx git -y
 
-systemctl enable httpd
-systemctl start httpd
+# Start and enable nginx
+systemctl start nginx
+systemctl enable nginx
 
-git clone https://github.com/adoumadje/cloud-badge-bronze.git /home/ec2-user
+# Remove default nginx content
+rm -rf /usr/share/nginx/html/*
 
-rm -rf /var/www/html/*
+# Clone the repository
+git clone https://github.com/adoumadje/cloud-badge-bronze.git /tmp/site
 
-cp home/ec2-user/website/* /var/www/html/
+# Copy only website folder contents
+cp -r /tmp/site/website/* /usr/share/nginx/html/
 
-chown -R apache:apache /var/www/html
-
+# Fix permissions
+chown -R nginx:nginx /usr/share/nginx/html
+chmod -R 755 /usr/share/nginx/html
